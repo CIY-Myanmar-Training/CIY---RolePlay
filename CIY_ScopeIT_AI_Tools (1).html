@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIY.Club & ScopeIT — AI Training Tools</title>
+<style>
+  :root {
+    --navy: #0A1628;
+    --navy2: #1A2E5A;
+    --teal: #028090;
+    --teal2: #00A896;
+    --mint: #02C39A;
+    --gold: #F59E0B;
+    --white: #FFFFFF;
+    --off: #F0F4F8;
+    --light: #E8EDF2;
+    --mid: #64748B;
+    --dark: #1E293B;
+    --red: #DC2626;
+    --purple: #7C3AED;
+    --green: #059669;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--off);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--navy);
+    color: white;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 3px solid var(--teal);
+  }
+  .header-logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .header-logo span { color: var(--teal2); }
+  .header-sub { font-size: 13px; color: #94A3B8; margin-left: auto; }
+
+  /* ── TAB NAV ── */
+  .tab-nav {
+    background: var(--navy2);
+    display: flex;
+    gap: 4px;
+    padding: 10px 32px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .tab-btn {
+    padding: 10px 22px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: #94A3B8;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: white; }
+  .tab-btn.active { color: var(--teal2); border-bottom-color: var(--teal2); }
+
+  /* ── MAIN CONTENT ── */
+  .content { padding: 28px 32px; max-width: 1100px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .section-desc {
+    font-size: 14px;
+    color: var(--mid);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--light);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── SCENARIO BUILDER ── */
+  .controls-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .control-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mid);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+  .control-group select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--light);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--dark);
+    background: white;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+  .control-group select:focus { outline: none; border-color: var(--teal); }
+
+  .gen-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: background 0.2s;
+    margin-bottom: 20px;
+  }
+  .gen-btn:hover { background: var(--teal); }
+  .gen-btn:disabled { background: var(--mid); cursor: wait; }
+
+  /* ── SCENARIO OUTPUT ── */
+  .scenario-box {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 24px;
+    color: white;
+    display: none;
+  }
+  .scenario-box.visible { display: block; }
+  .scenario-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .persona-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .scenario-meta { flex: 1; }
+  .scenario-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 4px;
+  }
+  .scenario-role { font-size: 13px; color: #94A3B8; }
+  .dept-tag {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    flex-shrink: 0;
+  }
+
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .scenario-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--teal2);
+    margin-bottom: 8px;
+  }
+  .scenario-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #CBD5E1;
+  }
+  .scenario-pain {
+    background: rgba(220,38,38,0.12);
+    border: 1px solid rgba(220,38,38,0.3);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .scenario-context {
+    background: rgba(2,128,144,0.15);
+    border: 1px solid rgba(2,128,144,0.3);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .scenario-goal {
+    background: rgba(245,158,11,0.12);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .scenario-opening {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 14px;
+  }
+
+  .key-phrase {
+    font-style: italic;
+    font-size: 15px;
+    color: #E2E8F0;
+    line-height: 1.7;
+    padding: 16px;
+    background: rgba(255,255,255,0.05);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    margin-top: 16px;
+  }
+
+  .response-tips {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .tips-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--teal2);
+    margin-bottom: 10px;
+  }
+  .tip-item {
+    font-size: 13px;
+    color: #CBD5E1;
+    padding: 6px 0 6px 16px;
+    border-left: 2px solid var(--teal);
+    margin-bottom: 8px;
+    line-height: 1.6;
+  }
+
+  .action-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .action-btn {
+    flex: 1;
+    padding: 10px 16px;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: white;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .action-btn:hover { background: rgba(255,255,255,0.1); border-color: var(--teal2); }
+  .action-btn.primary { background: var(--teal); border-color: var(--teal); }
+  .action-btn.primary:hover { background: var(--teal2); }
+
+  /* ── QUICK SCENARIOS GRID ── */
+  .scenarios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .quick-card {
+    background: white;
+    border: 1.5px solid var(--light);
+    border-radius: 10px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .quick-card:hover {
+    border-color: var(--teal);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(2,128,144,0.12);
+  }
+  .quick-dept {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+  .dept-sales { background: #FEF3C7; color: #92400E; }
+  .dept-marketing { background: #EDE9FE; color: #5B21B6; }
+  .dept-creative { background: #ECFDF5; color: #065F46; }
+
+  .quick-persona { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+  .quick-hook { font-size: 12px; color: var(--mid); line-height: 1.5; }
+
+  /* ── IDEATION PANEL ── */
+  .ideation-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .idea-tab {
+    padding: 8px 18px;
+    border: 1.5px solid var(--light);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: white;
+    color: var(--mid);
+    transition: all 0.2s;
+  }
+  .idea-tab:hover { border-color: var(--teal); color: var(--teal); }
+  .idea-tab.active { background: var(--teal); color: white; border-color: var(--teal); }
+
+  .idea-panel { display: none; }
+  .idea-panel.active { display: block; }
+
+  .idea-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .idea-card {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid var(--light);
+    padding: 18px 20px;
+  }
+  .idea-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .idea-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .idea-title { font-size: 14px; font-weight: 700; color: var(--dark); }
+  .idea-list { list-style: none; }
+  .idea-list li {
+    font-size: 13px;
+    color: var(--dark);
+    padding: 7px 0;
+    border-bottom: 1px solid var(--light);
+    line-height: 1.5;
+    padding-left: 16px;
+    position: relative;
+  }
+  .idea-list li:last-child { border-bottom: none; }
+  .idea-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 12px;
+    top: 8px;
+  }
+
+  .usp-banner {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    color: white;
+  }
+  .usp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .usp-item { padding: 14px; background: rgba(255,255,255,0.06); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); }
+  .usp-num { font-size: 11px; font-weight: 700; color: var(--teal2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .usp-point { font-size: 13px; color: white; font-weight: 600; margin-bottom: 4px; }
+  .usp-desc { font-size: 12px; color: #94A3B8; line-height: 1.5; }
+
+  /* ── LOADING DOTS ── */
+  .loading { display: none; text-align: center; padding: 20px; color: var(--mid); }
+  .loading.visible { display: block; }
+  .dot { display: inline-block; width: 8px; height: 8px; background: var(--teal); border-radius: 50%; margin: 0 3px; animation: bounce 1.2s infinite; }
+  .dot:nth-child(2) { animation-delay: 0.2s; }
+  .dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-8px)} }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .controls-grid { grid-template-columns: 1fr; }
+    .scenario-grid { grid-template-columns: 1fr; }
+    .scenarios-grid { grid-template-columns: 1fr 1fr; }
+    .idea-grid { grid-template-columns: 1fr; }
+    .usp-grid { grid-template-columns: 1fr; }
+    .content { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="header-logo">CIY<span>.CLUB</span> × SCOPEIT</div>
+    <div style="font-size:12px;color:#94A3B8;margin-top:2px;">AI-Powered Training Tools</div>
+  </div>
+  <div class="header-sub">Scenario Builder · Ideation Engine · USP Toolkit</div>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('scenarios')">🎭 Scenario Builder</button>
+  <button class="tab-btn" onclick="switchTab('quick')">⚡ Quick Scenarios</button>
+  <button class="tab-btn" onclick="switchTab('ideation')">💡 Ideation by Dept</button>
+  <button class="tab-btn" onclick="switchTab('usps')">🎯 Unique Selling Points</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 1: SCENARIO BUILDER
+══════════════════════════════════════════ -->
+<div class="content">
+<div id="tab-scenarios" class="tab-panel active">
+  <div class="section-title">AI Customer Scenario Builder</div>
+  <div class="section-desc">Generate realistic role-play scenarios for practice. Select your department, customer type, and situation — then generate a full brief with opening lines, pain points, and response tips tailored to CIY.Club & ScopeIT.</div>
+
+  <div class="card">
+    <div class="controls-grid">
+      <div class="control-group">
+        <label>Your Department</label>
+        <select id="sel-dept">
+          <option value="sales">Sales Team</option>
+          <option value="marketing">Marketing Team</option>
+          <option value="creative">Creative Team</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label>Customer / Stakeholder Type</label>
+        <select id="sel-customer">
+          <option value="anxious-parent">Anxious Parent — worried about child's future</option>
+          <option value="comparing-parent">Comparing Parent — shopping alternatives</option>
+          <option value="skeptical-parent">Skeptical Parent — doubts coding is worth it</option>
+          <option value="principal">Primary School Principal</option>
+          <option value="curriculum-coord">Curriculum Coordinator / ICT Lead</option>
+          <option value="budget-principal">Budget-conscious Principal</option>
+          <option value="returning">Returning Parent — re-enrolment decision</option>
+          <option value="corporate-partner">Corporate / Community Partner</option>
+          <option value="franchise">Potential Franchise / License Partner</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label>Situation</label>
+        <select id="sel-situation">
+          <option value="first-contact">First contact / cold inquiry</option>
+          <option value="demo">Product demo or open day</option>
+          <option value="objection">Handling a price objection</option>
+          <option value="followup">Follow-up after no response</option>
+          <option value="renewal">Renewal / re-enrolment conversation</option>
+          <option value="complaint">Complaint or dissatisfied customer</option>
+          <option value="upsell">Upsell to additional program</option>
+          <option value="content-brief">Content brief / campaign concept</option>
+        </select>
+      </div>
+    </div>
+    <button class="gen-btn" id="gen-btn" onclick="generateScenario()">Generate Scenario ↗</button>
+
+    <div class="loading" id="loading">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <p style="margin-top:10px;font-size:13px;">Building your scenario...</p>
+    </div>
+
+    <div class="scenario-box" id="scenario-output"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 2: QUICK SCENARIOS
+══════════════════════════════════════════ -->
+<div id="tab-quick" class="tab-panel">
+  <div class="section-title">Quick Scenario Library</div>
+  <div class="section-desc">Pre-built role-play starting points for each department. Click any card to load the full scenario brief.</div>
+
+  <div class="scenarios-grid">
+    <!-- SALES -->
+    <div class="quick-card" onclick="loadQuick('sales','anxious-parent','first-contact')">
+      <div class="quick-dept dept-sales">Sales</div>
+      <div class="quick-persona">😟 The Anxious Parent</div>
+      <div class="quick-hook">"My daughter spends all day on her phone. I want her doing something productive but I don't know where to start."</div>
+    </div>
+    <div class="quick-card" onclick="loadQuick('sales','comparing-parent','objection')">
+      <div class="quick-dept dept-sales">Sales</div>
+      <div class="quick-persona">🔍 The Price Comparer</div>
+      <div class="quick-hook">"I found a coding app for $9/month. Why would I pay 10x that for CIY.Club?"</div>
+    </div>
+    <div class="quick-card" onclick="loadQuick('sales','principal','demo')">
+      <div class="quick-dept dept-sales">Sales</div>
+      <div class="quick-persona">🏫 The Busy Principal</div>
+      <div class="quick-hook">"I'm interested but I have 3 other providers pitching me this term. Make it quick."</div>
+    </div>
+    <div class="quick-card" onclick="loadQuick('sales','skeptical-parent','first-contact')">
+      <div class="quick-dept dept-sales">Sales</div>
+      <div class="quick-persona">🤔 The Skeptic</div>
+      <div class="quick-hook">"My son tried coding before and hated it. He said it was boring. Why is this different?"</div>
+    </div>
+    <div class="quick-card" onclick="loadQuick('sales','budget-principal','objection')">
+      <div class="quick-dept dept-sales">Sales</div>
+      <div class="quick-persona">💼 Budget-Squeezed HOD</div>
+      <div class="quick-hook">"Our digital tech budget has been cut by 30% this year. I love the program but the numbers don't work."</div>
+    </div>
+    <div class="quick-card" onclick="loadQuick('sales','returning','renewal')">
+      <div class="quick-dept dept-sales">Sales</div>
+      <div class="quick-persona">🔄 The On-the-Fence Re-enroller</div>
+      <div class="quick-hook">"My son has been coming 8 months but I'm not sure I'm seeing enough progress to justify another term."</div>
+    </div>
+    <!-- MARKETING -->
+    <div class="quick-card" onclick="loadQuick('marketing','anxious-parent','content-brief')">
+      <div class="quick-dept dept-marketing">Marketing</div>
+      <div class="quick-persona">📱 Social Campaign Brief</div>
+      <div class="quick-hook">Develop a Facebook/Instagram campaign targeting parents worried about screen time and digital skills.</div>
+    </div>
+    <div class="quick-card" onclick="loadQuick('marketing','principal','content-brief')">
+      <div class="quick-dept dept-marketing">Marketing</div>
+      <div class="quick-persona">🎓 School Outreach Campaign</div>
+      <div class="quick-hook">Email sequence targeting ICT coordinators at 50 primary schools in a new region.</div>
+    </div>
+    <div class="quick-card" onclick="loadQuick('marketing','corporate-partner','first-contact')">
+      <div class="quick-dept dept-marketing">Marketing</div>
+      <div class="quick-persona">🤝 B2B Partnership Pitch</div>
+      <div class="quick-hook">A CSR manager at a tech company wants to fund STEM education for underserved kids.</div>
+    </div>
+    <!-- CREATIVE -->
+    <div class="quick-card" onclick="loadQuick('creative','anxious-parent','content-brief')">
+      <div class="quick-dept dept-creative">Creative</div>
+      <div class="quick-persona">🎨 Parent Video Series</div>
+      <div class="quick-hook">Script 3x 90-second videos showing real parents talking about the moment their child "got it."</div>
+    </div>
+    <div class="quick-card" onclick="loadQuick('creative','principal','content-brief')">
+      <div class="quick-dept dept-creative">Creative</div>
+      <div class="quick-persona">📄 School Brochure Brief</div>
+      <div class="quick-hook">Design a 2-page ScopeIT school prospectus for principals. Must answer: What do I get? What do I need? What will change?</div>
+    </div>
+    <div class="quick-card" onclick="loadQuick('creative','returning','content-brief')">
+      <div class="quick-dept dept-creative">Creative</div>
+      <div class="quick-persona">🏆 Badge Showcase Campaign</div>
+      <div class="quick-hook">Create an end-of-year social campaign where students share their badge journey from Rookie to their current level.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 3: IDEATION BY DEPARTMENT
+══════════════════════════════════════════ -->
+<div id="tab-ideation" class="tab-panel">
+  <div class="section-title">Ideation Engine — By Department</div>
+  <div class="section-desc">Sample ideas for each team, built on CIY.Club & ScopeIT's curriculum and unique product strengths. Use as springboards, not scripts.</div>
+
+  <div class="ideation-tabs">
+    <button class="idea-tab active" onclick="switchIdea('sales')">💼 Sales</button>
+    <button class="idea-tab" onclick="switchIdea('marketing')">📣 Marketing</button>
+    <button class="idea-tab" onclick="switchIdea('creative')">🎨 Creative</button>
+  </div>
+
+  <div id="idea-sales" class="idea-panel active">
+    <div class="idea-grid">
+      <div class="idea-card">
+        <div class="idea-card-header">
+          <div class="idea-icon" style="background:#FEF3C7">🎯</div>
+          <div class="idea-title">Conversation Openers — Parents</div>
+        </div>
+        <ul class="idea-list">
+          <li>"What does your child do after school at the moment?" — then listen for the gap</li>
+          <li>Lead with outcomes: "By the end of 10 sessions, your child will have built a working app/robot/website"</li>
+          <li>Use the badge ladder as a retention story: "Once they're halfway to 'The GOAT', they won't want to stop"</li>
+          <li>Ask: "Have you heard about the STEM.org Top 5% accreditation?" — instant credibility</li>
+          <li>"We operate in 10+ countries — this isn't a local hobby class, it's a global-standard program"</li>
+          <li>For skeptics: "Let's book a free trial session. No pitch. Your child just codes."</li>
+        </ul>
+      </div>
+      <div class="idea-card">
+        <div class="idea-card-header">
+          <div class="idea-icon" style="background:#E6F7F8">🏫</div>
+          <div class="idea-title">Conversation Openers — Schools</div>
+        </div>
+        <ul class="idea-list">
+          <li>"You bring the room and the power. We bring everything else — laptops, internet, instructors, curriculum."</li>
+          <li>Use front-loading as the teacher benefit: "Your maths teacher keeps teaching maths. We reinforce it."</li>
+          <li>ACARA alignment is your foot in the door: "Every lesson has Digital Technologies outcomes attached"</li>
+          <li>"Our Student Assessment Matrix takes under 10 minutes to complete per class for end-of-term reporting"</li>
+          <li>For budget objections: "Calculate cost per student per session — it's typically less than a school excursion"</li>
+          <li>For ICT leads: "You don't need to retrain any staff. We upskill teachers passively, in the room."</li>
+        </ul>
+      </div>
+      <div class="idea-card">
+        <div class="idea-card-header">
+          <div class="idea-icon" style="background:#EDE9FE">🔄</div>
+          <div class="idea-title">Objection Handling Frameworks</div>
+        </div>
+        <ul class="idea-list">
+          <li>"It's too expensive" → Ask: what's the cost of your child NOT having digital skills in 10 years?</li>
+          <li>"My child isn't a 'techy'" → Coding is for every child, not just the IT kid. Our youngest starters are 5.</li>
+          <li>"They can learn from YouTube" → YouTube doesn't track badges, report to parents, or teach in a 1:7 coached environment</li>
+          <li>"I'll wait until they're older" → Foundational logic thinking starts at Kindy. Waiting costs time in the pathway.</li>
+          <li>"We already have a coding tool in school" → ScopeIT doesn't compete with what teachers already use. It fills the delivery gap.</li>
+        </ul>
+      </div>
+      <div class="idea-card">
+        <div class="idea-card-header">
+          <div class="idea-icon" style="background:#ECFDF5">📊</div>
+          <div class="idea-title">Closing & Upsell Ideas</div>
+        </div>
+        <ul class="idea-list">
+          <li>Show the full badge/level map and ask: "Where do you want your child to be in 12 months?"</li>
+          <li>For CIY → ScopeIT upsell: "They love the club — imagine if their school had it during school hours too."</li>
+          <li>Sibling offer: "Once one child is enrolled, a second child at 20% off is a very easy ask."</li>
+          <li>School → Club pipeline: "We can set up a CIY after-school club right here at your school."</li>
+          <li>Re-enrolment trigger: send the progress report with a renewal link attached</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="idea-marketing" class="idea-panel">
+    <div class="idea-grid">
+      <div class="idea-card">
+        <div class="idea-card-header">
+          <div class="idea-icon" style="background:#FEF3C7">📱</div>
+          <div class="idea-title">Campaign Concepts — Parent-Facing</div>
+        </div>
+        <ul class="idea-list">
+          <li><strong>Campaign:</strong> "Creator, Not Consumer" — side-by-side of a child swiping vs a child building a game</li>
+          <li><strong>Campaign:</strong> "They built this" — student project showcase series, one achievement per week</li>
+          <li><strong>Campaign:</strong> "From Rookie to GOAT" — time-lapse badge journey of a real student over 12 months</li>
+          <li><strong>Campaign:</strong> "The Skills They'll Actually Need" — counter-intuitive list of future jobs that need coding</li>
+          <li><strong>Hook:</strong> "Your child will come home with something they made today. Not a grade. A thing."</li>
+          <li><strong>Retargeting:</strong> Use badge progression milestones as re-engagement triggers via email/SMS</li>
+        </ul>
+      </div>
+      <div class="idea-card">
+        <div class="idea-card-header">
+          <div class="idea-icon" style="background:#E6F7F8">🏫</div>
+          <div class="idea-title">Campaign Concepts — School-Facing</div>
+        </div>
+        <ul class="idea-list">
+          <li><strong>Email subject line:</strong> "What if your digital tech program set itself up?" (ScopeIT)</li>
+          <li><strong>Campaign:</strong> "ACARA, delivered." — Position ScopeIT purely as curriculum compliance solved</li>
+          <li><strong>Campaign:</strong> "Your teacher stays in the room" — focus on the teacher upskilling benefit</li>
+          <li><strong>Case study format:</strong> Before/After for a school — what changed in student engagement in 1 term</li>
+          <li><strong>LinkedIn B2B:</strong> Target ICT coordinators with STEM.org accreditation angle + Top 5% credibility</li>
+        </ul>
+      </div>
+      <div class="idea-card">
+        <div class="idea-card-header">
+          <div class="idea-icon" style="background:#EDE9FE">🌏</div>
+          <div class="idea-title">Content Pillars for Myanmar Market</div>
+        </div>
+        <ul class="idea-list">
+          <li>Origin story: "Coding awareness in Myanmar — 2019 to 2026." Show the journey, not just the destination.</li>
+          <li>The AI & Logic Era (2025–2026): position CIY.Club as the bridge from screen-time to AI-readiness</li>
+          <li>Localise the "Creator not Consumer" message: show local student projects, local coaches, local wins</li>
+          <li>Parent WhatsApp-friendly content: short video clips of badge moments for easy sharing</li>
+          <li>Coach recruitment story: "From student to Level 4 Coach" — showcase the career pathway</li>
+        </ul>
+      </div>
+      <div class="idea-card">
+        <div class="idea-card-header">
+          <div class="idea-icon" style="background:#ECFDF5">📊</div>
+          <div class="idea-title">Data & Proof Points to Amplify</div>
+        </div>
+        <ul class="idea-list">
+          <li>STEM.org Top 5% accreditation — use in every ad unit as a trust anchor</li>
+          <li>10+ year anniversary (2025) — milestone campaign opportunity</li>
+          <li>20+ Australian locations + 10 countries — proof of scale and trust</li>
+          <li>1:7 coach ratio — specific number is more convincing than "personalised learning"</li>
+          <li>Teacher testimonials: "students became more engaged in ALL aspects of technology"</li>
+          <li>Parent NPS: collect and publish satisfaction scores per cohort</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="idea-creative" class="idea-panel">
+    <div class="idea-grid">
+      <div class="idea-card">
+        <div class="idea-card-header">
+          <div class="idea-icon" style="background:#FEF3C7">🎬</div>
+          <div class="idea-title">Video Content Series</div>
+        </div>
+        <ul class="idea-list">
+          <li>"A Day at CIY.Club" — 60-second walk-through of a real session, showing the 1:7 ratio in action</li>
+          <li>"The Badge Moment" — capture the exact second a student earns their first badge. Real, unscripted.</li>
+          <li>"Built by a 10-year-old" — screen recording of a student's completed project with their voiceover</li>
+          <li>"Parent Reaction Reel" — parents seeing their child's project for the first time</li>
+          <li>"From Rookie to GOAT" — monthly progress video for a single student over a full year</li>
+          <li>Coach Spotlight: "Why I coach" — 1-min authentic testimonial from each region</li>
+        </ul>
+      </div>
+      <div class="idea-card">
+        <div class="idea-card-header">
+          <div class="idea-icon" style="background:#E6F7F8">🖼️</div>
+          <div class="idea-title">Visual & Design Concepts</div>
+        </div>
+        <ul class="idea-list">
+          <li>Badge progression as a visual poster — "The Rookie to GOAT Journey" — printable for centres</li>
+          <li>Dual brand clarity: CIY = playful/child-facing (robot mascot, energetic) vs ScopeIT = professional/serious</li>
+          <li>Project showcase card template: "What I Built" — photo, student name, level, specialisation</li>
+          <li>Curriculum map poster for school walls — showing the K–Year 8 pathway at a glance</li>
+          <li>Coach ID card design — level displayed, specialisations certified</li>
+          <li>Annual report / impact doc: global map showing 10+ countries with student count per region</li>
+        </ul>
+      </div>
+      <div class="idea-card">
+        <div class="idea-card-header">
+          <div class="idea-icon" style="background:#EDE9FE">✍️</div>
+          <div class="idea-title">Copy & Messaging Templates</div>
+        </div>
+        <ul class="idea-list">
+          <li>Hero headline (CIY): "They won't just use technology. They'll build it."</li>
+          <li>Hero headline (ScopeIT): "Plug in the power. We'll do the rest."</li>
+          <li>Email subject (parent): "Your child's first project is waiting for them"</li>
+          <li>SMS re-engagement: "Term 3 is almost full. [Name]'s spot is reserved for 24 hours."</li>
+          <li>School cold email opener: "We bring 2 instructors, 14 laptops, and a full curriculum. You just bring the kids."</li>
+          <li>Social bio: "Teaching kids to build, not just browse. 10+ countries. STEM.org Top 5%."</li>
+        </ul>
+      </div>
+      <div class="idea-card">
+        <div class="idea-card-header">
+          <div class="idea-icon" style="background:#ECFDF5">🎨</div>
+          <div class="idea-title">Curriculum-Inspired Content Ideas</div>
+        </div>
+        <ul class="idea-list">
+          <li>"What is Scratch?" explainer reel — show before (confused) vs after (proudly showing their game)</li>
+          <li>"How does Arduino work?" — 60-sec demo of a light-up circuit, no jargon, just wonder</li>
+          <li>Level names as content hooks: "What does it take to be 'The GOAT' at CIY.Club?"</li>
+          <li>TinkerCAD 3D print reveal: film the moment a student holds their first printed object</li>
+          <li>"Coding is maths" content series — show the link between ACARA outcomes and coding tasks</li>
+          <li>AI vs Coding message for 2025: "AI didn't replace coders. It made them more powerful."</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 4: UNIQUE SELLING POINTS
+══════════════════════════════════════════ -->
+<div id="tab-usps" class="tab-panel">
+  <div class="section-title">Unique Selling Points — By Audience</div>
+  <div class="section-desc">The strongest proof points for each key audience. Use these in pitches, briefs, and content. Every claim is backed by product facts.</div>
+
+  <div class="usp-banner">
+    <div style="font-size:14px;font-weight:700;color:var(--teal2);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.8px;">The master narrative</div>
+    <div style="font-size:22px;font-weight:800;color:white;margin-bottom:8px;">"We don't sell coding lessons. We sell the ability to build things."</div>
+    <div style="font-size:13px;color:#94A3B8;line-height:1.7;">Every feature, badge, curriculum alignment, and coach ratio exists to answer one question: <em>how do we make sure a child can actually create something?</em> That's the emotional truth behind both CIY.Club and ScopeIT.</div>
+  </div>
+
+  <div class="usp-grid" id="usp-grid" style="grid-template-columns:1fr 1fr;gap:20px;">
+
+    <div class="card">
+      <div class="card-title" style="color:var(--gold);font-size:13px;letter-spacing:0.5px;">👨‍👩‍👧 FOR PARENTS</div>
+      <ul class="idea-list">
+        <li><strong>Structured progression</strong> — Rookie → The GOAT. Parents can see exactly where their child is at any time.</li>
+        <li><strong>Progress Reports every 3 months</strong> — not just "they're doing great", but specific levels, achievements, and engagement scores.</li>
+        <li><strong>1:7 coach ratio</strong> — not a class of 30. Individual attention at every session.</li>
+        <li><strong>Real projects, not worksheets</strong> — students go home having made a game, a circuit, a website. They can show it to you.</li>
+        <li><strong>No screen-time guilt</strong> — structured, purposeful, educator-supervised technology use.</li>
+        <li><strong>STEM.org Top 5% accreditation</strong> — globally recognised, not just a local certificate.</li>
+        <li><strong>Self-paced</strong> — students who excel move faster. Students who need time get it.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="color:var(--teal);font-size:13px;letter-spacing:0.5px;">🏫 FOR SCHOOLS / PRINCIPALS</div>
+      <ul class="idea-list">
+        <li><strong>"Just provide a room with power"</strong> — no tech procurement, no IT support burden, no setup.</li>
+        <li><strong>ACARA-aligned every lesson</strong> — Digital Technologies + Maths + Science + English outcomes attached to each class.</li>
+        <li><strong>Teacher upskilling built in</strong> — classroom teachers learn passively just by being in the room.</li>
+        <li><strong>Front-loading integration</strong> — our lessons reinforce whatever the teacher is covering that week.</li>
+        <li><strong>Assessment Matrix included</strong> — end-of-term reporting tool that takes under 10 min per class.</li>
+        <li><strong>Scope & Sequence documents</strong> — teachers can include ScopeIT in their own planning documents immediately.</li>
+        <li><strong>Fully vetted curriculum</strong> — overseen by an independent Academic & Education Board.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="color:var(--purple);font-size:13px;letter-spacing:0.5px;">📣 FOR MARKETING TEAMS</div>
+      <ul class="idea-list">
+        <li><strong>Emotional hook:</strong> "Creator, not consumer" — every parent resonates with this vs screen-time anxiety.</li>
+        <li><strong>Global credibility:</strong> 10+ countries, 20+ Australian locations, 10-year anniversary (2025).</li>
+        <li><strong>Visual proof machine:</strong> Every badge earned, every project completed is shareable content.</li>
+        <li><strong>Two distinct audiences:</strong> CIY.Club = parent/family facing. ScopeIT = B2B school-facing. Different voice, different funnel.</li>
+        <li><strong>AI-era positioning:</strong> "AI didn't replace coders — it made them more powerful." Timely and defensible.</li>
+        <li><strong>Partner credibility:</strong> STEM.org accreditation + Australian AEB oversight = institutional trust signals.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="color:var(--green);font-size:13px;letter-spacing:0.5px;">🎨 FOR CREATIVE TEAMS</div>
+      <ul class="idea-list">
+        <li><strong>Two brand voices:</strong> CIY (playful, youth-first, robot mascot) vs ScopeIT (professional, curriculum-serious). Never blend them.</li>
+        <li><strong>Badge system = visual narrative:</strong> 6 levels × multiple specialisations = rich progression story to visualise.</li>
+        <li><strong>Student project outputs:</strong> Real games, websites, circuits, robots — not abstract "skills". Film them.</li>
+        <li><strong>Coach story:</strong> Career pathway from Intern → Level 4 → Centre Lead is a human interest series.</li>
+        <li><strong>Curriculum depth:</strong> Scratch → Python → Swift → Arduino C++ — each language is a visual chapter.</li>
+        <li><strong>Global map story:</strong> 10 countries, growing. Map visualisations, student counts, local faces.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+</div><!-- end .content -->
+
+<script>
+// ── SCENARIO DATA ──
+const scenarios = {
+  'sales_anxious-parent_first-contact': {
+    dept:'Sales', emoji:'😟', bg:'#FEF3C7', deptColor:'#92400E', deptBg:'#FEF3C7',
+    name:'Nurul Huda, 38', role:'Mother of two, office administrator',
+    context:'Found CIY.Club through a Facebook group post. Her 9-year-old daughter spends 4+ hours daily on YouTube and TikTok. Nurul feels guilty about it but doesn\'t know what alternative to offer. She filled in the contact form at 11pm on a Tuesday night.',
+    pain:'Feels her daughter is "falling behind" peers who seem more tech-savvy. Worried about future employment. Has tried screen-time limits but battles over them daily. Budget is a concern but it\'s secondary to finding something that actually works.',
+    goal:'Get her to book a trial session. Secondary goal: help her feel understood, not sold to.',
+    opening:'"I saw your post in the mums group. My daughter Aisha is 9 and I feel like all she does is watch videos. I want her to do something... useful? I don\'t really know much about coding though."',
+    tips:['Start with empathy, not features: "I hear this a lot — the scroll loop is real, and you\'re right to want something different."','Ask one question before pitching: "What does Aisha actually love doing — even outside of screens?"','Pivot from coding to creation: "We\'re not teaching her to become a programmer. We\'re teaching her that she can build the things she loves watching."','Use the trial as the low-risk step: "There\'s no commitment — come and let Aisha do one session. If she\'s not excited by the end, you walk away."','Close on the badge story: "She\'ll get her first achievement badge on day one. Something to show you when she gets home."']
+  },
+  'sales_comparing-parent_objection': {
+    dept:'Sales', emoji:'🔍', bg:'#EDE9FE', deptColor:'#5B21B6', deptBg:'#EDE9FE',
+    name:'David Tan, 44', role:'Financial analyst, father of one son (11)',
+    context:'Has been researching coding programs for 3 weeks. Has accounts on Code.org, has looked at Byjus, and found a Scratch app for $9/month. Very analytical. Will ask hard questions and expects specific answers.',
+    pain:'Genuinely wants the best for his son but is wired to compare value. His question isn\'t "why?" — it\'s "why THIS, at THIS price, versus everything else?"',
+    goal:'Reframe the comparison from price-per-lesson to outcome-per-year. Get him to see that apps and coached programs are different products.',
+    opening:'"Look, I\'ve been doing my research. My son can already do basic Scratch on his own for free. I found an app that costs $9 a month. What exactly am I paying for that\'s different?"',
+    tips:['Don\'t fight the comparison — use it: "You\'re right that Scratch is free. The question is: where does he go after Scratch? And who\'s there when he gets stuck?"','The 1:7 ratio is your anchor: "An app gives feedback. A coach gives direction. There\'s a real person watching what he does and adapting to him."','Use the progression map: "Show him the path from where he is now to where he could be in 12 months. Apps don\'t have a roadmap."','STEM.org accreditation: "We\'re in the global Top 5% for STEM education. That\'s an independent review, not our own marketing."','Reframe the price: "Divided across sessions and outcomes — it\'s less than most tutoring, and this is skills he keeps forever."']
+  },
+  'sales_principal_demo': {
+    dept:'Sales', emoji:'🏫', bg:'#E6F7F8', deptColor:'#0F6E56', deptBg:'#E6F7F8',
+    name:'Mr. James Cahill, 52', role:'Principal, 480-student primary school',
+    context:'Has a meeting with 3 providers this month. His ICT coordinator is on leave. He\'s been burned before by a program that sounded great but created huge admin overhead for teachers. Has 12 minutes before his next meeting.',
+    pain:'Skeptical of the delivery burden. Previous ed-tech program required staff training, IT setup, and parent permission slips — then under-delivered. His core question: "Is this going to create work for my already-stretched teachers?"',
+    goal:'Get a 30-minute follow-up meeting with him AND his ICT coordinator. Leave him with one memorable sentence.',
+    opening:'"Right. I\'ve got 12 minutes. I\'ve heard this pitch before. Tell me something I haven\'t heard."',
+    tips:['Lead with the one-liner immediately: "Your school provides a room and power. We bring everything else — laptops, internet, 2 instructors, curriculum, and assessment tools."','Name his fear before he says it: "I\'m guessing your last program asked a lot of your staff. Ours does the opposite — teachers can sit in and upskill, or leave us to it."','ACARA alignment is his admin win: "Every lesson maps to Digital Technologies, Maths, and Science outcomes. Your teachers can use our Scope and Sequence in their own planning docs."','Make the ask specific: "Can I have 30 minutes with you and your ICT coordinator next week? I\'ll bring a sample lesson plan and the ACARA outcome map."','Leave the one thing: "The one sentence principals always remember: we\'re the only provider where the school does literally nothing except show up."']
+  },
+  'marketing_anxious-parent_content-brief': {
+    dept:'Marketing', emoji:'📱', bg:'#ECFDF5', deptColor:'#065F46', deptBg:'#ECFDF5',
+    name:'Campaign Brief: Screen-Time Parents', role:'Facebook & Instagram — Cold Audience',
+    context:'Target audience: parents aged 28–45, children 6–14. Primary concern: screen time, passive consumption, no clear productive use of tech. Geography: Malaysia, Myanmar, Australia. Budget: mid-tier. Objective: trial session bookings.',
+    pain:'The brief is: everyone selling coding claims "future skills" — it\'s noise. Our hook must be different, emotional, and specific. The team is stuck on generic messaging.',
+    goal:'Develop 3 ad concepts with distinct hooks. Each must stand alone and drive to the trial session CTA without relying on the brand name alone.',
+    opening:'"We need ads that stop a parent mid-scroll. The last 3 rounds of copy all started with \'Coding is the future\'. No one stopped scrolling. What\'s the brief?"',
+    tips:['Concept 1 — "They built this": Show the output, not the class. Photo/video of a student\'s actual project. Copy: "Your child made this. In one session."','Concept 2 — "The Scroll vs The Build": Split screen — child watching videos vs child at a screen building a game. No voiceover needed. One statistic.','Concept 3 — "The question they\'ll ask in 10 years": Start with a rhetorical: "In 10 years, will your child be using technology — or building it?" Then show the badge progression.','CTA framing: not "Sign up now" — instead "Book a free trial session. No commitment. Just let them try."','Trust signal in every ad: STEM.org Top 5% + 10 countries + 1:7 ratio. One stat per ad, don\'t stack them.']
+  },
+  'creative_anxious-parent_content-brief': {
+    dept:'Creative', emoji:'🎬', bg:'#FEF3C7', deptColor:'#92400E', deptBg:'#FEF3C7',
+    name:'Video Series Brief: "They Built This"', role:'Student Project Showcase — 90-sec videos',
+    context:'3-part video series for Instagram Reels and YouTube Shorts. Each video features ONE student, ONE project they built, and a 15-second parent reaction at the end. No studio. Shot at the CIY.Club centre.',
+    pain:'Creative team has been producing "talking head" brand videos that get minimal engagement. The brief is to make something that feels real, specific, and shareable — especially among parent networks on WhatsApp.',
+    goal:'3 scripts: one per specialisation (Coding, Robotics, Creative). Each video must work without sound (for silent scroll). Must end with a shareable moment.',
+    opening:'"I want parents to forward these videos to other parents. Right now our content is polished but forgettable. What\'s the concept?"',
+    tips:['Structure: Open on the finished project (not the student) — make it the hero. Then cut to "Here\'s how a 10-year-old made this."','Silent-scroll captions: large captions overlay throughout. First caption must hook: "A 10-year-old built this Arduino robot in 6 weeks."','The badge moment: end every video with the student receiving their badge. Genuine, unscripted. That\'s the shareable frame.','Parent reaction: 10–15 seconds at the end, not scripted. Ask the parent: "What did you think when you saw what they built?"','CIY robot mascot: use in end card only — keep the video itself human-first.','WhatsApp optimisation: export a square (1:1) version specifically for parent group sharing.']
+  }
+};
+
+// ── TAB SWITCHING ──
+function switchTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function switchIdea(dept) {
+  document.querySelectorAll('.idea-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.idea-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('idea-'+dept).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ── SCENARIO GENERATION ──
+function buildScenarioKey(dept, customer, situation) {
+  return dept + '_' + customer + '_' + situation;
+}
+
+function loadQuick(dept, customer, situation) {
+  document.getElementById('sel-dept').value = dept;
+  document.getElementById('sel-customer').value = customer;
+  document.getElementById('sel-situation').value = situation;
+  switchTab('scenarios');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.tab-btn').classList.add('active');
+  generateScenario();
+}
+
+function generateScenario() {
+  const dept = document.getElementById('sel-dept').value;
+  const customer = document.getElementById('sel-customer').value;
+  const situation = document.getElementById('sel-situation').value;
+  const btn = document.getElementById('gen-btn');
+  const loading = document.getElementById('loading');
+  const output = document.getElementById('scenario-output');
+
+  btn.disabled = true;
+  loading.classList.add('visible');
+  output.classList.remove('visible');
+
+  setTimeout(() => {
+    loading.classList.remove('visible');
+    btn.disabled = false;
+
+    const key = buildScenarioKey(dept, customer, situation);
+    const data = scenarios[key] || generateFallback(dept, customer, situation);
+    renderScenario(data);
+  }, 1200);
+}
+
+function generateFallback(dept, customer, situation) {
+  const deptData = {
+    sales: { label:'Sales', color:'#92400E', bg:'#FEF3C7' },
+    marketing: { label:'Marketing', color:'#5B21B6', bg:'#EDE9FE' },
+    creative: { label:'Creative', color:'#065F46', bg:'#ECFDF5' }
+  };
+  const customerNames = {
+    'anxious-parent': 'Anxious Parent, 36', 'comparing-parent': 'Comparing Parent, 42',
+    'skeptical-parent': 'Skeptical Parent, 39', 'principal': 'School Principal, 50',
+    'curriculum-coord': 'Curriculum Coordinator, 44', 'budget-principal': 'Budget-conscious Principal, 48',
+    'returning': 'Returning Parent, 37', 'corporate-partner': 'CSR Manager, 45',
+    'franchise': 'Franchise Prospect, 40'
+  };
+  const situationContext = {
+    'first-contact': 'Initial inquiry — no prior knowledge of the brand.',
+    'demo': 'Attending an open day or product demonstration.',
+    'objection': 'Has a specific objection (price, relevance, timing) that must be addressed.',
+    'followup': 'Was contacted before but did not respond. This is a warm follow-up.',
+    'renewal': 'Current customer considering whether to re-enrol for another term.',
+    'complaint': 'Has experienced a problem or unmet expectation. Needs to feel heard first.',
+    'upsell': 'Currently enrolled in one product. Potential to expand to the other.',
+    'content-brief': 'Internal brief — the creative/marketing team needs a clear direction from a stakeholder.'
+  };
+  const d = deptData[dept] || deptData.sales;
+  return {
+    dept: d.label, emoji:'👤', bg:d.bg, deptColor:d.color, deptBg:d.bg,
+    name: customerNames[customer] || 'Customer Name',
+    role: 'Role based on selection',
+    context: situationContext[situation] || 'Customer context for this scenario.',
+    pain: 'Their core concern relates to value, trust, and relevance of the program to their specific situation. They want to be understood before being sold to.',
+    goal: 'Move the conversation forward: next step is a trial, meeting, or content decision.',
+    opening: '"I have a few questions before I decide anything. Can you help me understand why CIY.Club / ScopeIT is the right choice for us?"',
+    tips:[
+      'Lead with empathy and a question — understand their context before offering a solution.',
+      'Use a specific proof point: STEM.org Top 5%, 1:7 ratio, or ACARA alignment depending on audience.',
+      'Anchor on the outcome ("your child will build something real") not the feature ("10-week curriculum").',
+      'Make the next step as small and low-risk as possible — a trial, a document, a 15-minute call.',
+      'Close by summarising what you heard, not what you pitched.'
+    ]
+  };
+}
+
+function renderScenario(data) {
+  const output = document.getElementById('scenario-output');
+  output.classList.add('visible');
+  output.innerHTML = `
+    <div class="scenario-header">
+      <div class="persona-badge" style="background:${data.bg}">${data.emoji}</div>
+      <div class="scenario-meta">
+        <div class="scenario-name">${data.name}</div>
+        <div class="scenario-role">${data.role}</div>
+      </div>
+      <div class="dept-tag" style="background:${data.deptBg};color:${data.deptColor}">${data.dept}</div>
+    </div>
+
+    <div class="scenario-grid">
+      <div class="scenario-context">
+        <div class="scenario-section-title">📋 Context</div>
+        <div class="scenario-text">${data.context}</div>
+      </div>
+      <div class="scenario-pain">
+        <div class="scenario-section-title">⚡ Core Pain / Tension</div>
+        <div class="scenario-text">${data.pain}</div>
+      </div>
+    </div>
+
+    <div class="scenario-goal">
+      <div class="scenario-section-title">🎯 Your Goal This Conversation</div>
+      <div class="scenario-text">${data.goal}</div>
+    </div>
+
+    <div class="key-phrase">"${data.opening}"</div>
+
+    <div class="response-tips">
+      <div class="tips-label">💡 Response Strategy Tips</div>
+      ${data.tips.map(t => `<div class="tip-item">${t}</div>`).join('')}
+    </div>
+
+    <div class="action-row">
+      <button class="action-btn" onclick="generateScenario()">↻ Regenerate</button>
+      <button class="action-btn primary" onclick="copyScenario()">Copy Brief ↗</button>
+    </div>
+  `;
+}
+
+function copyScenario() {
+  const text = document.getElementById('scenario-output').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = event.target;
+    btn.textContent = 'Copied! ✓';
+    setTimeout(() => btn.textContent = 'Copy Brief ↗', 2000);
+  });
+}
+</script>
+</body>
+</html>
